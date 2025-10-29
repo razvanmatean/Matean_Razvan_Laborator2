@@ -18,12 +18,32 @@ namespace Matean_Razvan_Laborator2.Pages.Categories
         {
             _context = context;
         }
+        public Category SelectedCategory { get; set; } = default!;
+        public IList<Book> BooksInCategory { get; set; } = new List<Book>();
 
-        public IList<Category> Category { get;set; } = default!;
+        public IList<Category> Category { get; set; } = default!;
 
-        public async Task OnGetAsync()
+        public async Task OnGetAsync(int? id)
         {
-            Category = await _context.Category.ToListAsync();
+            Category = await _context.Category
+                .Include(c => c.BookCategories)
+                .ThenInclude(bc => bc.Book)
+                .ThenInclude(b => b.Author)
+                .OrderBy(c => c.CategoryName)
+                .ToListAsync();
+
+            if (id != null)
+            {
+                SelectedCategory = Category.FirstOrDefault(c => c.ID == id);
+
+                if (SelectedCategory != null)
+                {
+                    BooksInCategory = SelectedCategory.BookCategories
+                        .Select(bc => bc.Book)
+                        .Distinct()
+                        .ToList();
+                }
+            }
         }
     }
 }

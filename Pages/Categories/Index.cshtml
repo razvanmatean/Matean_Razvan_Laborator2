@@ -2,35 +2,58 @@
 @model Matean_Razvan_Laborator2.Pages.Categories.IndexModel
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Categories";
 }
 
-<h1>Index</h1>
+<h1>Categories</h1>
 
-<p>
-    <a asp-page="Create">Create New</a>
-</p>
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.Category[0].CategoryName)
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model.Category) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.CategoryName)
-            </td>
-            <td>
-                <a asp-page="./Edit" asp-route-id="@item.ID">Edit</a> |
-                <a asp-page="./Details" asp-route-id="@item.ID">Details</a> |
-                <a asp-page="./Delete" asp-route-id="@item.ID">Delete</a>
-            </td>
-        </tr>
-}
-    </tbody>
-</table>
+<div class="row">
+    <div class="col-md-4">
+        <h4>Available Categories</h4>
+        <ul class="list-group">
+            @foreach (var category in Model.Category)
+            {
+                <li class="list-group-item">
+                    <a asp-page="./Index" asp-route-id="@category.ID">
+                        @category.CategoryName
+                    </a>
+                </li>
+            }
+        </ul>
+    </div>
+
+    <div class="col-md-8">
+        @if (Model.SelectedCategory != null)
+        {
+            <h4>Books in "@Model.SelectedCategory.CategoryName"</h4>
+            @if (Model.BooksInCategory.Any())
+            {
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Author</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var book in Model.BooksInCategory)
+                        {
+                            <tr>
+                                <td>@book.Title</td>
+                                <td>@book.Author?.FirstName @book.Author?.LastName</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else
+            {
+                <p>No books in this category.</p>
+            }
+        }
+        else
+        {
+            <p>Select a category to view its books.</p>
+        }
+    </div>
+</div>
