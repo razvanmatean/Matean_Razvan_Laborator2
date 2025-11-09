@@ -18,5 +18,7 @@ namespace Matean_Razvan_Laborator2.Data
         public DbSet<Matean_Razvan_Laborator2.Models.Publisher> Publisher { get; set; } = default!;
         public DbSet<Author> Authors { get; set; } = default!;
         public DbSet<Matean_Razvan_Laborator2.Models.Category> Category { get; set; } = default!;
+        public DbSet<Matean_Razvan_Laborator2.Models.Member> Member { get; set; } = default!;
+        public DbSet<Matean_Razvan_Laborator2.Models.Borrowing> Borrowing { get; set; } = default!;
     }
 }
